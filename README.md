@@ -1,86 +1,74 @@
-# MMIAVISVERIFIES FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
+# MMIAvisVerifies — Avis Vérifiés : collecte et export des avis clients.
 
-## Features
+> Module Dolibarr **MMIAvisVerifies** (version 1.0), branche `20.0`.
 
-Description of the module...
+## Fonctionnalités
 
-<!--
-![Screenshot mmiavisverifies](img/screenshot_mmiavisverifies.png?raw=true "MMIAvisVerifies"){imgmd}
--->
+### Fonctionnalités principales
 
-Other external modules are available on [Dolistore.com](https://www.dolistore.com).
+- Collecte/export des avis clients Avis Vérifiés via FTP (prod/test), cron `cron_send.php`.
+- Configuration FTP (hôte, utilisateur, mot de passe) et suivi des envois.
 
-## Translations
+### Écrans et menus
 
-Translations can be completed manually by editing files into directories *langs*.
+- **Connecteur Avis Vérifiés** — `/mmiavisverifies/mmiavisverifiesindex.php` (menu mmiavisverifies, droit `1`)
 
-<!--
-This module contains also a sample configuration for Transifex, under the hidden directory [.tx](.tx), so it is possible to manage translation using this service.
+### Pages
 
-For more informations, see the [translator's documentation](https://wiki.dolibarr.org/index.php/Translator_documentation).
+- `admin/about.php`
+- `admin/setup.php`
+- `cron_send.php`
+- `mmiavisverifiesindex.php`
 
-There is a [Transifex project](https://transifex.com/projects/p/dolibarr-module-template) for this module.
--->
+### Configuration
 
-<!--
+| Constante | Type | Rôle |
+|---|---|---|
+| `MMIAVISVERIFIES_FILTER_O_PRESTA` | yesno | Filtrage : masquer les commandes issues de Prestashop |
+| `MMIAVISVERIFIES_FILTER_P_PRESTA_ACTIF` | yesno | Filtrage : masquer les produit inactifs sur Prestashop |
+| `MMIAVISVERIFIES_FILTER_C_ARTISAN` | yesno | Filtrage : masquer les commandes des artisans |
+| `MMIAVISVERIFIES_DELAI` | date | Délai d'envoi des demandes d'avis après livraison de la commande |
+| `MMIAVISVERIFIES_FTP_PROD_TEST` | yesno | FTP activé / en Prod (sinon Test) |
+| `MMIAVISVERIFIES_FTP_PROD_HOSTNAME` | string | FTP Prod hostname |
+| `MMIAVISVERIFIES_FTP_PROD_USERNAME` | string | FTP Prod username |
+| `MMIAVISVERIFIES_FTP_PROD_PASSWORD` | securekey | FTP Prod password |
+| `MMIAVISVERIFIES_FTP_TEST_HOSTNAME` | string | FTP Test hostname |
+| `MMIAVISVERIFIES_FTP_TEST_USERNAME` | string | FTP Test username |
+| `MMIAVISVERIFIES_FTP_TEST_PASSWORD` | securekey | FTP Test password |
+| `MMIAVISVERIFIES_MYPARAM1` | string | My param 1 |
+| `MMIAVISVERIFIES_MYPARAM2` | textarea | My param 2 |
+| `MMIAVISVERIFIES_MYPARAM3` | category: |  |
+| `MMIAVISVERIFIES_MYPARAM4` | emailtemplate:thirdparty |  |
+| `MMIAVISVERIFIES_MYPARAM5` | yesno |  |
+| `MMIAVISVERIFIES_MYPARAM6` | securekey |  |
+| `MMIAVISVERIFIES_MYPARAM7` | product |  |
+
+### Classes et composants
+
+- `class/mmiavisverifies.class.php`
+- `lib/mmiavisverifies.lib.php`
+
+## Prérequis
+
+- Dolibarr >= 11.0 (branche `20.0` : Dolibarr 20.0).
+- Modules MMI : `mmicommon`. **`mmicommon` doit être activé en premier.**
 
 ## Installation
 
-### From the ZIP file and GUI interface
+1. Copier le module dans `htdocs/custom/mmiavisverifies` :
 
-- If you get the module in a zip file (like when downloading it from the market place [Dolistore](https://www.dolistore.com)), go into
-menu ```Home - Setup - Modules - Deploy external module``` and upload the zip file.
+   ```sh
+   cd htdocs/custom
+   git clone <dépôt> mmiavisverifies
+   ```
 
-Note: If this screen tell you there is no custom directory, check your setup is correct:
+2. Dans Dolibarr : **Configuration → Modules**, activer d'abord `mmicommon`, puis ce module.
+3. Vérifier les permissions dans la fiche des utilisateurs concernés.
 
-- In your Dolibarr installation directory, edit the ```htdocs/conf/conf.php``` file and check that following lines are not commented:
+## Licence
 
-    ```php
-    //$dolibarr_main_url_root_alt ...
-    //$dolibarr_main_document_root_alt ...
-    ```
+GPLv3 ou ultérieure — voir `COPYING`. Documentation sous GFDL.
 
-- Uncomment them if necessary (delete the leading ```//```) and assign a sensible value according to your Dolibarr installation
+## Changelog
 
-    For example :
-
-    - UNIX:
-        ```php
-        $dolibarr_main_url_root_alt = '/custom';
-        $dolibarr_main_document_root_alt = '/var/www/Dolibarr/htdocs/custom';
-        ```
-
-    - Windows:
-        ```php
-        $dolibarr_main_url_root_alt = '/custom';
-        $dolibarr_main_document_root_alt = 'C:/My Web Sites/Dolibarr/htdocs/custom';
-        ```
-
-### From a GIT repository
-
-- Clone the repository in ```$dolibarr_main_document_root_alt/mmiavisverifies```
-
-```sh
-cd ....../custom
-git clone git@github.com:gitlogin/mmiavisverifies.git mmiavisverifies
-```
-
-### <a name="final_steps"></a>Final steps
-
-From your browser:
-
-  - Log into Dolibarr as a super-administrator
-  - Go to "Setup" -> "Modules"
-  - You should now be able to find and enable the module
-
--->
-
-## Licenses
-
-### Main code
-
-GPLv3 or (at your option) any later version. See file COPYING for more information.
-
-### Documentation
-
-All texts and readmes are licensed under GFDL.
+Voir [CHANGELOG.md](CHANGELOG.md) (évolutions datées).

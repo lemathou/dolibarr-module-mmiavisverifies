@@ -7,7 +7,8 @@ public static function send()
 {
     global $db, $conf;
 	
-	$path_documents = DOL_DOCUMENT_ROOT.'/../documents';
+	// Dolibarr documents directory ($dolibarr_main_data_root), never derived from the code location (RM3611)
+	$path_documents = DOL_DATA_ROOT;
     
 	$fk_c_type_contact = 102;
 	$fk_product_exclude = '1,2';
